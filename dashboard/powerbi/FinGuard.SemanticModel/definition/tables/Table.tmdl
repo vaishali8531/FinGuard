@@ -1,0 +1,30 @@
+table Table
+	lineageTag: 9d21da7d-c81c-4a4d-8aee-729c7983eb5c
+
+	measure 'Legitimate Transactions' =
+			
+			SUM(transactions_by_type[transactions])
+			-
+			SUM(transactions_by_type[frauds])
+		formatString: 0
+		lineageTag: b4df7c36-4f64-4c9c-a78b-5d19806e1798
+
+	column Column
+		formatString: 0
+		lineageTag: db136799-4bbb-468d-920a-984ed4c63be8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 1f6199878d8e4b0399bae7d26a9cb748
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+
+	annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+

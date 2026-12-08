@@ -1,0 +1,41 @@
+{
+  "name": "FinGuard Financial Analytics",
+  "dataColors": [
+    "#36B7A5",
+    "#D95D5D",
+    "#F2B84B",
+    "#14233B",
+    "#5A7898",
+    "#83A9A2",
+    "#C77E65",
+    "#74839A"
+  ],
+  "foreground": "#14233B",
+  "background": "#FFFFFF",
+  "tableAccent": "#36B7A5",
+  "good": "#36B7A5",
+  "neutral": "#F2B84B",
+  "bad": "#D95D5D",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14233B"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14233B"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14233B"
+    },
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI",
+      "color": "#14233B"
+    }
+  }
+}

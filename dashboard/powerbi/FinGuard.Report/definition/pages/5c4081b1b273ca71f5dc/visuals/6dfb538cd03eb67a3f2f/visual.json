@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6dfb538cd03eb67a3f2f",
+  "position": {
+    "x": 777.5,
+    "y": 652.45,
+    "z": 3000,
+    "height": 406.35,
+    "width": 660,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TransactionType"
+                    }
+                  },
+                  "Property": "type"
+                }
+              },
+              "queryRef": "TransactionType.type",
+              "nativeQueryRef": "type",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "transactions_by_type"
+                        }
+                      },
+                      "Property": "transactions"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(transactions_by_type.transactions)",
+              "nativeQueryRef": "Sum of transactions"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fraud_by_type"
+                        }
+                      },
+                      "Property": "fraudulent_transactions"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fraud_by_type.fraudulent_transactions)",
+              "nativeQueryRef": "Sum of fraudulent_transactions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table"
+                    }
+                  },
+                  "Property": "Legitimate Transactions"
+                }
+              },
+              "queryRef": "Table.Legitimate Transactions",
+              "nativeQueryRef": "Legitimate Transactions"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

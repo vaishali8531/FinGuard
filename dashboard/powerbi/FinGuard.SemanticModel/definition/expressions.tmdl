@@ -1,0 +1,5 @@
+expression FinGuardProjectFolder = "C:\FINGUARD_PROJECT_ROOT" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+	lineageTag: 62fc1897-59d7-4ab7-a945-3b5eb5acb40c
+
+	annotation PBI_ResultType = Text
+

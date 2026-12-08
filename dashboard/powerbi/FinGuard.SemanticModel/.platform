@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FinGuard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c0bb4348-8eb5-43a2-9176-5253a3cdadf7"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "071a247ce2c062ea040a",
+  "position": {
+    "x": 0,
+    "y": 135,
+    "z": 0,
+    "height": 295,
+    "width": 1580,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "model_performance.model",
+              "nativeQueryRef": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "validation_pr_auc"
+                }
+              },
+              "queryRef": "model_performance.validation_pr_auc",
+              "nativeQueryRef": "Validation PR-AUC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "validation_threshold"
+                }
+              },
+              "queryRef": "model_performance.validation_threshold",
+              "nativeQueryRef": "Selected threshold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "precision"
+                }
+              },
+              "queryRef": "model_performance.precision",
+              "nativeQueryRef": "Holdout precision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "recall"
+                }
+              },
+              "queryRef": "model_performance.recall",
+              "nativeQueryRef": "Holdout recall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "f1"
+                }
+              },
+              "queryRef": "model_performance.f1",
+              "nativeQueryRef": "Holdout F1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "roc_auc"
+                }
+              },
+              "queryRef": "model_performance.roc_auc",
+              "nativeQueryRef": "Holdout ROC-AUC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "pr_auc"
+                }
+              },
+              "queryRef": "model_performance.pr_auc",
+              "nativeQueryRef": "Holdout PR-AUC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "false_positive_rate"
+                }
+              },
+              "queryRef": "model_performance.false_positive_rate",
+              "nativeQueryRef": "Holdout FPR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "model_performance"
+                    }
+                  },
+                  "Property": "false_negative_rate"
+                }
+              },
+              "queryRef": "model_performance.false_negative_rate",
+              "nativeQueryRef": "Holdout FNR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

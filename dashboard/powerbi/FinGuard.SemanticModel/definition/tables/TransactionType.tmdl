@@ -1,0 +1,34 @@
+table TransactionType
+	lineageTag: 53cb4b50-1dc4-45dc-b9d1-891fb8eb4cfd
+
+	column type
+		lineageTag: 251a7ade-9895-4c06-8e7e-73768e56a350
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TransactionType = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    UNION(
+				        SELECTCOLUMNS(
+				            transactions_by_type,
+				            "type", transactions_by_type[type]
+				        ),
+				        SELECTCOLUMNS(
+				            fraud_by_type,
+				            "type", fraud_by_type[type]
+				        ),
+				        SELECTCOLUMNS(
+				            risk_summary_by_step_type,
+				            "type", risk_summary_by_step_type[type]
+				        )
+				    )
+				)
+
+	annotation PBI_Id = dca4a9374f564442b5c6a90b455110f0
+

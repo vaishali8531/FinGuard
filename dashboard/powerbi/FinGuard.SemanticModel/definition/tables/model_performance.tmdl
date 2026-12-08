@@ -1,0 +1,206 @@
+table model_performance
+	lineageTag: cab5d83b-8ddc-481a-b660-078443fe8b74
+
+	column model
+		dataType: string
+		lineageTag: 37564eb9-e48d-4763-a557-345bcc715ed5
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column train_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 07d45970-cb5c-458d-a4b6-9859daf50115
+		summarizeBy: sum
+		sourceColumn: train_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_train_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 6944e7ca-bdad-4cf2-a931-4c1dbf6cc201
+		summarizeBy: sum
+		sourceColumn: available_train_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column validation_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: dc53b860-d688-4c8a-931b-fa294d06196b
+		summarizeBy: sum
+		sourceColumn: validation_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 4314d0c6-fedd-4cb4-bc47-35ec5e5bf8cc
+		summarizeBy: sum
+		sourceColumn: test_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column selection_basis
+		dataType: string
+		lineageTag: 2e0ff999-a175-4e27-a1cf-daf046fe6745
+		summarizeBy: none
+		sourceColumn: selection_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column validation_pr_auc
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a1d4c45d-a7ae-44d5-b1a7-8a2ce0d4d6f9
+		summarizeBy: sum
+		sourceColumn: validation_pr_auc
+
+		annotation SummarizationSetBy = Automatic
+
+	column validation_threshold
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5620c80e-c2c5-4586-9f37-2e4dec3a4672
+		summarizeBy: sum
+		sourceColumn: validation_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+	column validation_f1
+		dataType: double
+		lineageTag: 1e9ee019-a36a-4a24-8fe0-b039b0ed7103
+		summarizeBy: sum
+		sourceColumn: validation_f1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column threshold
+		dataType: double
+		lineageTag: 84eadb11-c4bc-481d-be08-165b62efd20d
+		summarizeBy: sum
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bd29558d-3ce5-410e-8ae8-fdf1dce2942d
+		summarizeBy: sum
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall
+		dataType: double
+		formatString: 0.00%
+		lineageTag: aafef394-4708-4d88-a456-d075ce75bad3
+		summarizeBy: sum
+		sourceColumn: recall
+
+		annotation SummarizationSetBy = Automatic
+
+	column f1
+		dataType: double
+		formatString: 0.00%
+		lineageTag: efb331dc-39f9-4f80-a7b8-90646a04f46b
+		summarizeBy: sum
+		sourceColumn: f1
+
+		annotation SummarizationSetBy = Automatic
+
+	column roc_auc
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0c9dbddf-bd48-4985-bf91-2a08338e140a
+		summarizeBy: sum
+		sourceColumn: roc_auc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pr_auc
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 570bfa33-7ef2-48a5-9490-b967d49bd496
+		summarizeBy: sum
+		sourceColumn: pr_auc
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_positive_rate
+		dataType: double
+		formatString: 0.0000%
+		lineageTag: 023d45b7-adb3-499d-97fe-82d9b9aa3f5f
+		summarizeBy: sum
+		sourceColumn: false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_negative_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b37ec8ad-f4dd-4499-91d0-5845ba2ca40a
+		summarizeBy: sum
+		sourceColumn: false_negative_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column tn
+		dataType: int64
+		formatString: 0
+		lineageTag: a8a8b4f7-afe6-48f3-9f04-e2d67308c6fb
+		summarizeBy: sum
+		sourceColumn: tn
+
+		annotation SummarizationSetBy = Automatic
+
+	column fp
+		dataType: int64
+		formatString: 0
+		lineageTag: f395682b-f384-4edb-bcc6-5cac913d89d9
+		summarizeBy: sum
+		sourceColumn: fp
+
+		annotation SummarizationSetBy = Automatic
+
+	column fn
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dae9023-7d0a-44a2-ae3b-5967e0188f3c
+		summarizeBy: sum
+		sourceColumn: fn
+
+		annotation SummarizationSetBy = Automatic
+
+	column tp
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d06a946-9eb7-4b0c-b529-759216c6f3d4
+		summarizeBy: sum
+		sourceColumn: tp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition model_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FinGuardProjectFolder & "\dashboard\powerbi\exports\model_performance.csv"),[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"model", type text}, {"train_rows", Int64.Type}, {"available_train_rows", Int64.Type}, {"validation_rows", Int64.Type}, {"test_rows", Int64.Type}, {"selection_basis", type text}, {"validation_pr_auc", type number}, {"validation_threshold", type number}, {"validation_f1", type number}, {"threshold", type number}, {"precision", type number}, {"recall", type number}, {"f1", type number}, {"roc_auc", type number}, {"pr_auc", type number}, {"false_positive_rate", type number}, {"false_negative_rate", type number}, {"tn", Int64.Type}, {"fp", Int64.Type}, {"fn", Int64.Type}, {"tp", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,16 @@
+relationship AutoDetected_8eeda003-4bd5-4e78-9d77-6dde94470913
+	fromColumn: risk_summary_by_step_type.step
+	toColumn: transactions_by_step.step
+
+relationship e42448b7-f9f6-2601-bbeb-53a9a44730b2
+	fromColumn: transactions_by_type.type
+	toColumn: TransactionType.type
+
+relationship 52f5bddd-01dd-f3bf-3893-b51bd5b46e04
+	fromColumn: fraud_by_type.type
+	toColumn: TransactionType.type
+
+relationship 92abb15f-b658-bafa-53d1-2061b736dd5f
+	fromColumn: risk_summary_by_step_type.type
+	toColumn: TransactionType.type
+

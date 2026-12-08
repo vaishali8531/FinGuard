@@ -1,0 +1,67 @@
+# Local secrets and environment files. Keep the blank template in Git.
+.env
+.env.*
+!.env.example
+
+# Python environments, bytecode, caches and test outputs.
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Local Power BI Desktop state and caches.
+**/.pbi/
+
+# Logs, temporary files and editor/OS artifacts.
+*.log
+*.err
+*.out
+*.tmp
+*.temp
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+
+# Streamlit secrets.
+.streamlit/secrets.toml
+
+# Full raw and processed data are downloaded/generated locally.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.parquet
+
+# Trained pickle-based models are reproducible artifacts, not source.
+models/saved_models/*
+!models/saved_models/.gitkeep
+*.joblib
+
+# Generated exploratory results and logs stay local. Keep one validated
+# model comparison, the global SHAP table, and the concise SHAP figure.
+reports/outputs/*
+!reports/outputs/.gitkeep
+reports/validated_run/*.png
+!reports/validated_run/shap_summary.png
+
+# Other generated CSVs stay local except selected curated model reports.
+*.csv
+!reports/validated_run/model_comparison.csv
+!reports/validated_run/shap_global_importance.csv
+
+# PaySim-derived Power BI data artifacts stay local pending redistribution review.
+dashboard/powerbi/exports/*.csv
+dashboard/powerbi/FinGuard_final.pbix
+
+# General placeholders.
+!.gitkeep

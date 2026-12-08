@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0030b6ca170ecacd0f74",
+  "position": {
+    "x": 1247.5,
+    "y": 130,
+    "z": 4000,
+    "height": 247.25,
+    "width": 672.5,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "risk_summary_by_step_type"
+                    }
+                  },
+                  "Property": "RF holdout high risk (filtered)"
+                }
+              },
+              "queryRef": "risk_summary_by_step_type.RF holdout high risk (filtered)",
+              "nativeQueryRef": "RF holdout high risk (filtered)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(risk_summary_by_step_type.high_risk_count)"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "risk_summary_by_step_type.RF holdout high risk (filtered)"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

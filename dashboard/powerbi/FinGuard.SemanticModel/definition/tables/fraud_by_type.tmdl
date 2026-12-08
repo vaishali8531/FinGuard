@@ -1,0 +1,52 @@
+table fraud_by_type
+	lineageTag: 72b4c79c-d3a0-4cd7-bc1d-0ac2ce96fd1b
+
+	measure 'Fraud Rate' =
+			
+			DIVIDE(
+			    SUM(transactions_by_type[frauds]),
+			    SUM(transactions_by_type[transactions])
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9fe21441-4bbb-4442-bc3c-c5ad62a3e6de
+
+	column type
+		dataType: string
+		lineageTag: fd5b8129-ec21-47d8-8302-393dfde37c3f
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraudulent_transactions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: d718b036-0bb3-4725-bea0-5d7fd690d93a
+		summarizeBy: sum
+		sourceColumn: fraudulent_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_rate
+		dataType: double
+		formatString: 0.000%
+		lineageTag: 64be56b0-99d6-4790-aadf-6d1235778476
+		summarizeBy: sum
+		sourceColumn: fraud_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fraud_by_type = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FinGuardProjectFolder & "\dashboard\powerbi\exports\fraud_by_type.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"type", type text}, {"fraudulent_transactions", Int64.Type}, {"fraud_rate", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

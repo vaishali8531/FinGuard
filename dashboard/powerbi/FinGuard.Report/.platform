@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FinGuard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f4644c5-1172-493e-a8c3-fedd36edc527"
+  }
+}

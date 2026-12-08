@@ -1,0 +1,92 @@
+table risk_summary_by_step_type
+	lineageTag: 2005cad5-25a7-4595-b2eb-6cfa202f1b2f
+
+	measure 'RF holdout high risk (filtered)' = SUM('risk_summary_by_step_type'[high_risk_count])
+		formatString: #,##0
+		lineageTag: 2d3adb81-72f6-41f3-9728-5375f4d6bd8e
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d7e7cc6-644e-4cf6-8190-d1577e211ce6
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: c089ca6b-fb0d-4098-b1e3-5905a2060e15
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: daa25843-3e66-4e7a-a22d-2485911396a9
+		summarizeBy: sum
+		sourceColumn: transaction_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_risk_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: bf892c66-bdf8-430a-98c5-7cb232149f74
+		summarizeBy: sum
+		sourceColumn: high_risk_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_count
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 435e3fa6-b151-4e22-aae2-af05703f8a19
+		summarizeBy: sum
+		sourceColumn: fraud_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_positive
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 11ec9acd-6315-47bc-b5ca-4be2f2b807df
+		summarizeBy: sum
+		sourceColumn: true_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_positive
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0c132d74-646e-4ac5-872d-6a65caa8fc37
+		summarizeBy: sum
+		sourceColumn: false_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column threshold
+		dataType: double
+		formatString: 0.000
+		lineageTag: 39c0f4fd-170d-44b7-a46e-194970ee3492
+		summarizeBy: sum
+		sourceColumn: threshold
+
+		annotation SummarizationSetBy = Automatic
+
+	partition risk_summary_by_step_type = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FinGuardProjectFolder & "\dashboard\powerbi\exports\risk_summary_by_step_type.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"step", Int64.Type}, {"type", type text}, {"transaction_count", Int64.Type}, {"high_risk_count", Int64.Type}, {"fraud_count", Int64.Type}, {"true_positive", Int64.Type}, {"false_positive", Int64.Type}, {"threshold", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

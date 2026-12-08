@@ -1,0 +1,64 @@
+table transactions_by_type
+	lineageTag: 3ac0f90e-8850-4a36-8db4-6c6a5871e844
+
+	column type
+		dataType: string
+		lineageTag: 1e00298a-0d29-470b-9993-0a652f8a150e
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column transactions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a5add2c5-6557-4e62-8da9-f1cd330e2772
+		summarizeBy: sum
+		sourceColumn: transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 95f1936f-b129-4610-9a1f-da7477cc291b
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column frauds
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 7bb7e399-490f-4077-acd9-e6468ff70f98
+		summarizeBy: sum
+		sourceColumn: frauds
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_rate
+		dataType: double
+		formatString: 0.000%
+		lineageTag: aa83beea-4282-4f50-b965-92ac581b6b63
+		summarizeBy: sum
+		sourceColumn: fraud_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition transactions_by_type = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FinGuardProjectFolder & "\dashboard\powerbi\exports\transactions_by_type.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"type", type text}, {"transactions", Int64.Type}, {"value", type number}, {"frauds", Int64.Type}, {"fraud_rate", type number}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Changed Type",{"type", "value", "frauds", "fraud_rate", "transactions"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Reordered Columns", each true),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Filtered Rows",{"type", "value", "frauds", "transactions", "fraud_rate"})
+				in
+				    #"Reordered Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

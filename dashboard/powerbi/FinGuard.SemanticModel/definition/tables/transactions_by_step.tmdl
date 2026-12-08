@@ -1,0 +1,53 @@
+table transactions_by_step
+	lineageTag: 2e1da115-4600-4cea-9087-a9c287a599c3
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 33d31700-2648-410f-889a-646371f6b562
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column transactions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3da4b945-1f78-4133-a34c-37e325e25a26
+		summarizeBy: none
+		sourceColumn: transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 8dcbffe6-c271-4b72-8be3-3ff333d1c689
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column frauds
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 759e64d2-3e99-4bd5-b3f7-0623216022c0
+		summarizeBy: none
+		sourceColumn: frauds
+
+		annotation SummarizationSetBy = Automatic
+
+	partition transactions_by_step = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FinGuardProjectFolder & "\dashboard\powerbi\exports\transactions_by_step.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"step", Int64.Type}, {"transactions", Int64.Type}, {"value", type number}, {"frauds", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

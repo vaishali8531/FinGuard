@@ -1,0 +1,25 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["transactions_by_type","transactions_by_step","risk_summary_by_step_type","model_performance","fraud_by_type","FinGuardProjectFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table transactions_by_type
+ref table transactions_by_step
+ref table risk_summary_by_step_type
+ref table model_performance
+ref table fraud_by_type
+ref table TransactionType
+ref table Table
+
+ref cultureInfo en-IN
+
